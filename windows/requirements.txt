@@ -1,0 +1,4 @@
+# Windows environment dependencies
+pyautogui>=0.9.53
+pygetwindow>=0.0.9
+keyboard>=0.13.5

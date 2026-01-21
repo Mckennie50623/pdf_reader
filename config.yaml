@@ -1,0 +1,56 @@
+# PDF Reader with OCR - 設定ファイル
+
+# 出力ディレクトリ設定
+output:
+  screenshots: "output/screenshots"
+  pdfs: "output/pdfs"
+  ocr_results: "output/ocr_results"
+
+# スクリーンショット設定
+screenshot:
+  # Kindle設定
+  kindle:
+    window_title: "Kindle"  # Kindleウィンドウのタイトル
+    screenshot_interval: 2  # スクリーンショット間隔（秒）
+    auto_page_turn: true    # 自動ページめくり
+    page_turn_key: "Right"  # ページめくりキー
+  
+  # ブラウザ設定
+  browser:
+    window_title: "Chrome"  # ブラウザウィンドウのタイトル
+    screenshot_interval: 2
+    auto_scroll: true       # 自動スクロール
+    scroll_amount: 800      # スクロール量（ピクセル）
+
+# PDF設定
+pdf:
+  quality: 85              # JPEG品質（1-100）
+  dpi: 300                 # 解像度
+  compression: true        # 圧縮有効化
+
+# OCR設定
+ocr:
+  default_method: "tesseract"  # デフォルトOCRエンジン: tesseract, ocrmypdf, vision_api
+  language: "jpn"              # OCR言語（日本語）
+  
+  # Tesseract設定
+  tesseract:
+    config: "--psm 1 --oem 3"  # Tesseract設定
+    vertical_text: false       # 縦書き対応（精度が低い場合はvision_api推奨）
+  
+  # OCRmyPDF設定
+  ocrmypdf:
+    skip_text: true           # 既存テキストをスキップ
+    deskew: true              # 傾き補正
+    clean: true               # ノイズ除去
+  
+  # Google Cloud Vision API設定
+  vision_api:
+    credentials_path: "credentials/google-vision-api.json"
+    detect_vertical_text: true  # 縦書き検出
+    confidence_threshold: 0.8   # 信頼度閾値
+
+# ログ設定
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/app.log"

@@ -91,10 +91,10 @@ python windows\screenshot_browser.py
 
 ```bash
 # Tesseractを使用
-python linux/ocr_processor.py --input output/pdfs/book.pdf --method tesseract
+python linux/ocr_processor.py output/pdfs/book.pdf --method tesseract
 
 # Google Vision APIを使用
-python linux/ocr_processor.py --input output/pdfs/book.pdf --method vision_api
+python linux/ocr_processor.py output/pdfs/book.pdf --method vision_api
 ```
 
 ## 設定

@@ -153,7 +153,7 @@ def main():
     
     parser = argparse.ArgumentParser(description='Kindleからスクリーンショットを取得')
     parser.add_argument('-n', '--num-pages', type=int, help='キャプチャするページ数')
-    parser.add_argument('-p', '--create-pdf', action='store_true', help='キャプチャ後にPDFを作成')
+    parser.add_argument('--no-pdf', action='store_false', dest='create_pdf', help='PDFを作成しない（デフォルト: 作成する）')
     parser.add_argument('-o', '--output-pdf', help='出力PDFファイル名')
     
     args = parser.parse_args()

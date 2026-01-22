@@ -18,8 +18,8 @@ def main():
     parser.add_argument('-m', '--method', 
                         choices=['tesseract', 'ocrmypdf', 'vision_api', 'auto'],
                         help='OCRメソッド（autoの場合は設定ファイルから取得）')
-    parser.add_argument('-o', '--output', help='出力テキストファイル')
-    parser.add_argument('-s', '--searchable', help='検索可能なPDFを作成（TesseractまたはOCRmyPDF使用時）')
+    parser.add_argument('-o', '--output', help='出力ファイル（PDFの場合は検索可能なPDF、画像の場合はテキストファイル）')
+    parser.add_argument('-t', '--text', action='store_true', help='テキストファイルを出力（PDFの場合でも）')
     
     args = parser.parse_args()
     
@@ -46,25 +46,31 @@ def main():
         sys.exit(1)
     
     # 出力パスを決定
+    is_pdf = input_path.suffix.lower() == '.pdf'
     if args.output:
         output_path = args.output
     else:
-        output_dir = config.get_output_dir('ocr_results')
-        output_path = output_dir / f"{input_path.stem}_{method}.txt"
+        if is_pdf and not args.text:
+            # PDFの場合は検索可能なPDFをデフォルトで作成
+            pdf_dir = config.get_output_dir('pdfs')
+            output_path = pdf_dir / f"{input_path.stem}_{method}_ocr.pdf"
+        else:
+            # テキストファイルを出力
+            output_dir = config.get_output_dir('ocr_results')
+            output_path = output_dir / f"{input_path.stem}_{method}.txt"
     
     try:
         # OCR処理を実行
         if method in ['tesseract', 'ocrmypdf']:
             ocr = TesseractOCR()
             
-            if args.searchable and input_path.suffix.lower() == '.pdf':
-                # 検索可能なPDF作成
-                searchable_output = args.searchable
-                ocr.ocr_pdf_searchable(str(input_path), searchable_output)
-                print(f"\n検索可能なPDFを作成しました: {searchable_output}")
+            if is_pdf and not args.text:
+                # 検索可能なPDF作成（デフォルト）
+                ocr.ocr_pdf_searchable(str(input_path), str(output_path))
+                print(f"\n検索可能なPDFを作成しました: {output_path}")
             else:
                 # テキスト抽出
-                if input_path.suffix.lower() == '.pdf':
+                if is_pdf:
                     text = ocr.ocr_pdf(str(input_path), str(output_path))
                 else:
                     text = ocr.ocr_image(str(input_path))

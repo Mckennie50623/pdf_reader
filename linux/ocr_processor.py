@@ -84,17 +84,22 @@ def main():
             try:
                 ocr = VisionAPIOCR()
                 
-                # テキスト抽出
-                if input_path.suffix.lower() == '.pdf':
-                    text = ocr.ocr_pdf(str(input_path), str(output_path))
+                if is_pdf and not args.text:
+                    # 検索可能なPDF作成（デフォルト）
+                    ocr.ocr_pdf_searchable(str(input_path), str(output_path))
+                    print(f"\n検索可能なPDFを作成しました: {output_path}")
                 else:
-                    result = ocr.ocr_image(str(input_path))
-                    text = result['text']
-                    with open(output_path, 'w', encoding='utf-8') as f:
-                        f.write(text)
-                
-                print(f"\nOCR結果を保存しました: {output_path}")
-                print(f"\n抽出されたテキスト（最初の500文字）:\n{text[:500]}...")
+                    # テキスト抽出
+                    if is_pdf:
+                        text = ocr.ocr_pdf(str(input_path), str(output_path))
+                    else:
+                        result = ocr.ocr_image(str(input_path))
+                        text = result['text']
+                        with open(output_path, 'w', encoding='utf-8') as f:
+                            f.write(text)
+                    
+                    print(f"\nOCR結果を保存しました: {output_path}")
+                    print(f"\n抽出されたテキスト（最初の500文字）:\n{text[:500]}...")
             
             except VisionAPIError as e:
                 print(f"エラー: {e}")

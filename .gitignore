@@ -20,6 +20,8 @@ wheels/
 .installed.cfg
 *.egg
 
+google-vision-api.json
+
 # 仮想環境
 venv/
 venv_linux/

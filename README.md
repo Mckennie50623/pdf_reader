@@ -80,12 +80,29 @@ sudo apt-get install -y ocrmypdf
 ### 1. スクリーンショット取得（Windows）
 
 ```powershell
-# Kindleからスクリーンショット
+# Kindleからスクリーンショット（範囲選択あり）
 python windows\screenshot_kindle.py
 
-# ブラウザからスクリーンショット
+# Kindleからスクリーンショット（範囲選択なし、ウィンドウ全体）
+python windows\screenshot_kindle.py --no-region-select
+
+# ブラウザからスクリーンショット（範囲選択あり）
 python windows\screenshot_browser.py
+
+# ブラウザからスクリーンショット（範囲選択なし、ウィンドウ全体）
+python windows\screenshot_browser.py --no-region-select
 ```
+
+**範囲選択機能:**
+- デフォルトで範囲選択画面が表示されます
+- マウスでドラッグして、キャプチャしたい範囲を選択できます
+- ESCキーでキャンセルすると、ウィンドウ全体をキャプチャします
+- `--no-region-select`オプションで範囲選択をスキップできます
+
+**PDF作成について:**
+- 選択した範囲のサイズに合わせてPDFページサイズが自動調整されます
+- 余白なしで画像がPDFに変換されます
+- 各ページは画像のサイズにぴったり合わせて作成されます
 
 ### 2. OCR処理（WSL）
 
@@ -102,6 +119,9 @@ python linux/ocr_processor.py output/pdfs/book.pdf --method vision_api
 `config.yaml` で各種設定を管理します：
 
 - スクリーンショットの保存先
+- PDF設定
+  - `pdf.quality`: JPEG品質（1-100）
+  - `pdf.fit_to_page`: `false`（デフォルト）で画像サイズに合わせて余白なし、`true`でA4サイズに合わせる
 - OCRエンジンの選択
 - Google Cloud Vision APIの認証情報
 - 出力フォーマット

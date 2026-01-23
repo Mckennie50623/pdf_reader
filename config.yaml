@@ -27,6 +27,7 @@ pdf:
   quality: 85              # JPEG品質（1-100）
   dpi: 300                 # 解像度
   compression: true        # 圧縮有効化
+  fit_to_page: false       # true: A4サイズに合わせる, false: 画像サイズに合わせる（余白なし）
 
 # OCR設定
 ocr:

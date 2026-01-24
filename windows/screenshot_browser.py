@@ -104,8 +104,20 @@ class BrowserScreenshotCapture:
     def scroll_page(self):
         """ページをスクロール"""
         if self.auto_scroll:
-            pyautogui.scroll(-self.scroll_amount // 120)  # 負の値で下スクロール
-            time.sleep(0.3)  # スクロールアニメーション待機
+            # ブラウザウィンドウを取得してアクティブにする
+            window = self.find_browser_window()
+            if window:
+                self.activate_window(window)
+                time.sleep(0.2)  # アクティブ化を確実にする
+                
+                # ウィンドウの中央をクリックしてフォーカスを確実にする
+                center_x = window.left + window.width // 2
+                center_y = window.top + window.height // 2
+                pyautogui.click(center_x, center_y)
+                time.sleep(0.1)
+                
+                # Page Downキーでページ送り
+                pyautogui.press('pagedown')
     
     def start_capture(self, num_screenshots: int = None, select_region_first: bool = True):
         """
